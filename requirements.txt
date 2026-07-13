@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+scikit-learn
+pyyaml
+datasets
+sentence-transformers
+rank-bm25
+networkx
+python-louvain
+transformers
+accelerate
+torch

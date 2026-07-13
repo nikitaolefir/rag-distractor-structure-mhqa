@@ -1,0 +1,32 @@
+seed: 20260713
+
+data:
+  dataset: hotpotqa
+  split: validation
+  limit: null
+
+embedding:
+  model: sentence-transformers/all-MiniLM-L6-v2
+
+construction:
+  n_distractors: 3
+  clustered_min: 0.55
+  diffuse_max: 0.35
+  gap_min: 0.20
+  floor: 0.32
+  mode: per_rank
+  tol: 0.06
+
+retrieval:
+  method: hybrid
+  top_k: 20
+
+graph:
+  sim_threshold: 0.5
+  resolution: 1.0
+
+readers:
+  - name: qwen2.5-7b
+    model_id: Qwen/Qwen2.5-7B-Instruct
+  - name: llama-3.1-8b
+    model_id: meta-llama/Llama-3.1-8B-Instruct
