@@ -1,6 +1,5 @@
 import yaml
 
-
 class Config(dict):
     def get(self, path, default=None):
         node = self
