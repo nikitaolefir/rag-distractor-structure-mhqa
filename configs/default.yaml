@@ -10,9 +10,21 @@ embedding:
 
 construction:
   n_distractors: 3
+  dup_cap: 0.88
+  sim_lo: 0.50
+  diffuse_max: 0.25
+  floor: 0.32
+  tol: 0.08
+  gtol: 0.08
+  gap_min: 0.40
+  etol: 99.0
+  cap: 200
+  min_shared: 1
+
+naive:
   clustered_min: 0.55
   diffuse_max: 0.35
-  gap_min: 0.20
+  gap_min: 0.0
   floor: 0.32
   mode: per_rank
   tol: 0.06
@@ -20,6 +32,10 @@ construction:
 retrieval:
   method: hybrid
   top_k: 20
+  pool_size: 50
+  df_frac: 0.002
+  gold_dup: 0.88
+  filler: 5
 
 graph:
   sim_threshold: 0.5
@@ -28,5 +44,5 @@ graph:
 readers:
   - name: qwen2.5-7b
     model_id: Qwen/Qwen2.5-7B-Instruct
-  - name: llama-3.1-8b
-    model_id: meta-llama/Llama-3.1-8B-Instruct
+  - name: mistral-7b-instruct
+    model_id: mistralai/Mistral-7B-Instruct-v0.2
