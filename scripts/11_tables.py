@@ -30,7 +30,7 @@ def grid_table(rows, path):
     open(path, "w").write("\n".join(lines) + "\n")
 
 
-def slice_table(items, conditions, reader_key, reader_name, path):
+def slice_table(items, conditions, reader_key, path, metric="exact match"):
     g = items[items.reader == reader_key].copy()
     g["dataset"] = g.qid.map(lambda x: conditions[x]["dataset"])
     lines = [r"\begin{tabular}{llrrcrr}", r"\toprule",
@@ -42,13 +42,12 @@ def slice_table(items, conditions, reader_key, reader_name, path):
             label = (names or TYPES).get(value, str(value))
             if facet == "hops":
                 label = f"{int(value)} hops"
-            r = row(s, "exact match")
+            r = row(s, metric)
             lines.append(f'{facet} & {label} & ${r["n"]}$ & ${r["diff"]:+.1f}$ & '
                          f'$({r["lo"]:+.1f},\\,{r["hi"]:+.1f})$ & ${r["p"]:.3f}$ & '
                          f'${r["mde"]:.2f}$ \\\\')
     lines += [r"\bottomrule", r"\end{tabular}"]
     open(path, "w").write("\n".join(lines) + "\n")
-    return reader_name
 
 
 def nested_table(em, contains, path):
@@ -88,8 +87,10 @@ def main():
     cond = {i["qid"]: i for i in json.load(open(args.conditions))}
 
     grid_table(cell_rows(a, "A") + cell_rows(c, "C"), os.path.join(args.out, "s1_grid.tex"))
-    for key, name in READERS:
-        slice_table(a, cond, key, name, os.path.join(args.out, f"s3_slices_{key}.tex"))
+    for key, _ in READERS:
+        for metric, tag in [("exact match", "em"), ("containment", "contains")]:
+            slice_table(a, cond, key, os.path.join(args.out, f"s3_slices_{key}_{tag}.tex"),
+                        metric=metric)
     nested_table(args.nested_em, args.nested_contains, os.path.join(args.out, "s2_nested.tex"))
     print(f"-> {args.out}/s1_grid.tex, s3_slices_*.tex, s2_nested.tex")
 
