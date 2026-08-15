@@ -11,6 +11,10 @@ from scipy.stats import norm
 
 from dsmhqa.stats import mcnemar
 
+plt.rcParams.update({"font.family": "sans-serif",
+                     "font.sans-serif": ["Helvetica", "Arial"],
+                     "pdf.fonttype": 42})
+
 ACCENT = "#233C69"
 GREY = "#5A5A5A"
 BAND = "#D9D9D9"
@@ -44,7 +48,7 @@ def cell_rows(items, excluded, label):
 
 
 def forest(rows, path):
-    fig, ax = plt.subplots(figsize=(7.0, 5.6))
+    fig, ax = plt.subplots(figsize=(6.06, 5.3))
     pos = [i if i < 6 else i + 1.4 for i in range(len(rows))]
     for r, p in zip(rows, pos):
         ax.add_patch(plt.Rectangle((-r["mde"], p - 0.32), 2 * r["mde"], 0.64,
@@ -85,7 +89,7 @@ def sensitivity(summary, path):
              "embed_bert_nli": "alternative embedding"}
     d["label"] = d.variant.map(names).fillna(d.variant)
     y = np.arange(len(d))[::-1]
-    fig, ax = plt.subplots(figsize=(7.0, 3.6))
+    fig, ax = plt.subplots(figsize=(6.06, 3.4))
     ax.axvline(0, color=GREY, lw=1)
     ax.plot(d.contains_diff_pp, y, "o", ms=7, color=ACCENT, label="containment")
     ax.plot(d.em_diff_pp, y, "s", ms=6, mfc="white", mec=GREY, mew=1.4, label="exact match")
@@ -111,7 +115,7 @@ def nested(em, contains, path):
     labels = ["recall", "+ position", "+ difficulty", "+ structure"]
     x = np.arange(len(blocks) + 1)
     w = 0.36
-    fig, ax = plt.subplots(figsize=(7.0, 3.8))
+    fig, ax = plt.subplots(figsize=(6.06, 3.7))
     ax.bar(x[:-1] - w / 2, [a.loc[m, "auc"] for m in blocks], w, color=ACCENT, label="exact match")
     ax.bar(x[:-1] + w / 2, [b.loc[m, "auc"] for m in blocks], w, color="#9FB0CC",
            label="containment")

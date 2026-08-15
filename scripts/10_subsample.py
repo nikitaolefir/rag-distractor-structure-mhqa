@@ -9,6 +9,10 @@ import pandas as pd
 
 from dsmhqa.stats import mcnemar
 
+plt.rcParams.update({"font.family": "sans-serif",
+                     "font.sans-serif": ["Helvetica", "Arial"],
+                     "pdf.fonttype": 42})
+
 ACCENT = "#233C69"
 GREY = "#5A5A5A"
 LIGHT = "#B8C2D4"
@@ -39,7 +43,7 @@ def main():
                for s in range(args.seeds)]
     full = ordered.iloc[-1]["diff"]
 
-    fig, ax = plt.subplots(figsize=(7.0, 3.8))
+    fig, ax = plt.subplots(figsize=(6.06, 3.6))
     ax.axhline(0, color=GREY, lw=1)
     for i, r in enumerate(randoms):
         ax.plot(r.n, r["diff"], color=LIGHT, lw=1.2,
